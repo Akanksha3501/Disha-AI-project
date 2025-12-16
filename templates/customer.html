@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer</title>
+</head>
+<body>
+    <h1>Customer Page</h1>
+
+    <input id="msg" placeholder="Type message here" />
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        const socket = new WebSocket("ws://localhost:8765");
+
+        function sendMessage() {
+            socket.send(document.getElementById("msg").value);
+        }
+    </script>
+</body>
+</html>
